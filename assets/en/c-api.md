@@ -66,7 +66,7 @@ Both enabled and disabled formulas can be edited.
 For example, on an empty order book you may receive `0` as the bid or ask price. Always check values against zero in situations where it is critical (e.g., division, or calculating the midpoint between bid and ask).  
 To distinguish between a true zero bid/ask and a missing price, check the bid/ask volume.
 
-**Important!** Do not rely on undocumented behavior of the robot. Any undocumented functionality may change without notice.
+**Important!** Do not rely on undocumented behavior of the platform. Any undocumented functionality may change without notice.
 
 **Important!** If formulas modify portfolio parameters that are also modified by the algorithm, this may lead to unexpected behavior.
 
