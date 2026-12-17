@@ -7,6 +7,13 @@ summary: 'What changed in the robot and the documentation from version to versio
 
 # Change Log
 
+## 2026-12-22
+
+- Values of sensitive fields have been removed from the response to the [WebSocket API `trans_conn.get`](api.md#trans_conn.get) request;
+- In the [WebSocket API `trans_conn.edit`](api.md#trans_conn.edit) request, the values for secret fields are now optional;
+- The methods `double round_price(double, bool)`, `double next_price(double)`, and `double prev_price(double)` have been added to the
+    C++ interface for a [financial instrument](c-api.md#market-data-access) object.
+
 ## 2026-11-10 <Badge text="Breaking changes" type="warning" vertical="super" />
 
 - The ability to configure the portfolio's trading schedule separately for each day of the week has been added. In connection with this:

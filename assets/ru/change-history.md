@@ -7,6 +7,13 @@ summary: 'Что менялось в роботе и документации о
 
 # История изменений
 
+## 2026-12-22
+
+- Из ответа на запрос [WebSocket API `trans_conn.get`](api.md#trans_conn.get) удалены значения секретных полей;
+- В запросе [WebSocket API `trans_conn.edit`](api.md#trans_conn.edit) значения секретных полей теперь являются необязательными;
+- В C++ интерфейс для объекта [финансового инструмента](c-api.md#market-data-access) добавлены методы `double round_price(double, bool)`,
+    `double next_price(double)`, `double prev_price(double)`.
+
 ## 2026-11-10 <Badge text="Несовместимые изменения" type="warning" vertical="super" />
 
 - Добавлена возможность настраивать расписание торговли портфеля отдельно для каждого дня недели, в связи с этим:

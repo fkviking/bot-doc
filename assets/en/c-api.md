@@ -42,7 +42,6 @@ Both enabled and disabled formulas can be edited.
 - Including additional header files, even from the standard library, is not allowed.
 - Any operations involving the file system or networking (e.g., opening sockets) are strictly prohibited. If you need to obtain external data, use the [WebSocket API](api.md#api).
 - The main trading algorithm is single-threaded. Formulas are executed in the same thread, and their execution blocks the rest of the algorithm. Formulas must not contain long-running operations. They must also not rely on loops waiting for changes in parameters (either from the user or from the algorithm), as no portfolio parameter calculations or updates occur during formula execution.
-- The following characters and tokens are not allowed: `\001`, `#nl`, `#tab`.
 - The maximum length for each formula field in a portfolio is `12000` bytes (this value can be checked in the [portfolio template](api.html#get_template_id)).  
   This size is a balance between overall platform performance and enough room for typical user code.  
   If you hit the limit:
@@ -134,6 +133,9 @@ Methods of `security`:
 | double lot_size()                | Multiplier for converting fractional volumes to integers.                   |
 | double funding_rate()            | Funding rate; available only for some crypto connections                                                          |
 | long long funding_time()         | Time of the next funding, in epoch format; available only for some crypto connections                            |
+| double round_price(double price, bool to_buy) const | round the price to the current price step |
+| double next_price(double price) const | get the next (higher) price, rounded to the current price step |
+| double prev_price(double price) const | get the previous (lower) price, rounded to the current price step |
 | const spb_commons& spb_common()  | Structure with additional fields (described below).                         |
 | order_book orderbook()           | Structure with methods (described below).                                   |
 

@@ -7658,7 +7658,10 @@ Example:
 ```
 </details>    
 
-### Изменить транзакционное подключение
+### Изменить транзакционное подключение <Anchor :ids="['trans_conn.edit']"/>
+
+Если не передавать значения секретных полей, то значения этих полей при редактировании не будут изменены (будут скопированы с текущих настроек
+данного подключения). Остальные поля настроек подключения передавать обязательно
 
 <details>
 <summary>Request</summary>
@@ -7688,9 +7691,7 @@ Example:
             "exchange": "1048576",
             "name": "qwe",
             "ws_id": "1",
-            "ws_secret_part": "2",
             "add_id": "3",
-            "add_secret_part": "4",
             "bind_ip": "automatic",
             "ckey": "12345678",
         }
@@ -7860,7 +7861,9 @@ Example:
 ```
 </details>    
 
-### Получить параметры транзакционного подключения
+### Получить параметры транзакционного подключения <Anchor :ids="['trans_conn.get']"/>
+
+Значения секретных полей НЕ приходят в ответе
 
 <details>
 <summary>Request</summary>
@@ -7924,9 +7927,7 @@ Example:
             "current_bind_ip": "0.0.0.0",
             "name": "qwe",
             "ws_id": "1",
-            "ws_secret_part": "2",
             "add_id": "3",
-            "add_secret_part": "4",
             "bind_ip": "automatic"
         }
     },
@@ -9622,127 +9623,6 @@ Example:
 ```json
 {
 	"type":"trans_conn.update",
-	"data":
-	{
-		"msg":"Permission denied",
-		"code":555
-	},
-	"ts":1657693572940145200,
-	"eid":"qwerty",
-	"r":"e"
-}
-```
-</details>    
-
-### Выслать вторые части ключей транзакционных подключений
-
-При подключении/переподключении робота к бекенду на фронтенд будет отправлено сообщение (сообщения отправляются только в те сессии, которые подписаны на данного робота) о том, что фронтенду необходимо прислать части зашифрованных параметров подключений для данного робота. В ответ фронтенд должен выслать то, что от него просят
-
-<details>
-<summary>Update</summary>
-
-Payload:
-
-| Key[=value] | Required | JSON type | Internal type | Description |
-| --- | --- | --- | --- | --- |
-| type = robot.get_trans_conn_keys | y | string |  | Operation type |
-| eid = null | y | string | string_36 | External user id that will be received in response |
-| ts | y | number | epoch_nsec | Response time in nano seconds |
-| r = u | y | string | request_result | Request result |
-| data | y | object |  |  |
-| > r_id | y | string |  | Robot ID |
-
-Example:
-
-```json
-{
-    "type": "robot.get_trans_conn_keys",
-    "data": {
-        "r_id": "1"
-    },
-    "r": "u",
-    "eid": null,
-    "ts": 1683033706186683818
-}
-```
-</details>    
-<details>
-<summary>Request</summary>
-
-Payload:
-
-| Key[=value] | Required | JSON type | Internal type | Description |
-| --- | --- | --- | --- | --- |
-| type = robot.trans_conn_keys | y | string |  | Operation type |
-| eid | y | string | string_36 | External user id that will be received in response |
-| data | y | object |  |  |
-| > r_id | y | string |  | Robot ID |
-| > ckeys | y | object |  | Connection object |
-| >> [] | y | string |  | List of string keys, length of each key should be 72 symbols |
-
-Example:
-
-```json
-{
-    "type": "robot.trans_conn_keys",
-    "data": {
-        "r_id": "1",
-        "ckeys": [
-            "aaaaaaaaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        ]
-    },
-    "eid": "zxc"
-}
-```
-</details>    
-<details>
-<summary>Response on success</summary>
-
-Payload:
-
-| Key[=value] | Required | JSON type | Internal type | Description |
-| --- | --- | --- | --- | --- |
-| type = robot.trans_conn_keys | y | string |  | Operation type |
-| eid | y | string | string_36 | External user id that will be received in response |
-| ts | y | number | epoch_nsec | Response time in nano seconds |
-| r = p | y | string | request_result | Request result |
-| data | y | object |  |  |
-| > r_id | y | string |  | Robot ID |
-
-Example:
-
-```json
-{
-    "type": "robot.trans_conn_keys",
-    "data": {
-        "r_id": "1"
-    },
-    "r": "p",
-    "eid": "zxc",
-    "ts": 1683105383212294700
-}
-```
-</details>    
-<details>
-<summary>Response on error</summary>
-
-Payload:
-
-| Key[=value] | Required | JSON type | Internal type | Description |
-| --- | --- | --- | --- | --- |
-| type = robot.trans_conn_keys | y | string |  | Operation type |
-| eid | y | string | string_36 | External user id that will be received in response |
-| ts | y | number | epoch_nsec | Response time in nano seconds |
-| r=e | y | string | request_result | Request result |
-| data | y | object |  |  |
-| > msg | y | string |  | Error message |
-| > code | y | number | err_code | Error code |
-
-Example:
-
-```json
-{
-	"type":"robot.trans_conn_keys",
 	"data":
 	{
 		"msg":"Permission denied",
