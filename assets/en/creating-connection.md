@@ -1442,6 +1442,28 @@ A token can be generated in the Finam API personal account. The access type must
 
 You should [contact support](mailto:help@fkviking.ru) to clarify the bind IP. The IP address specified in this field should not be provided to the exchange as the server IP address.
 
+## HYPERLIQUID <Anchor :ids="['tc.HYPERLIQUID']" />
+
+### Name <Anchor :ids="['tc.HYPERLIQUID.name']" />
+
+This is a field for setting the connection name. This value is set for convenience, so that it is easier to navigate the list of transaction connections later. The allowed characters are `_ a-z A-Z 0-9`.
+
+### Conn type <Anchor :ids="['tc.HYPERLIQUID.conn_type']" />
+
+Connection type. Only one connection type is available: Mainnet.
+
+### Account address <Anchor :ids="['tc.HYPERLIQUID.accadd']" />
+
+Public address of the master wallet or subaccount with a deposit. You can copy this address in your profile on the exchange. You must specify the address of the trading account itself. If you specify the API wallet address, the robot will not see the balance and positions. The wallet or subaccount cannot be empty when adding its address.
+
+### Secret key <Anchor :ids="['tc.HYPERLIQUID.seckey']" />
+
+Private key of the API wallet. The key is generated on the API Wallets page on the exchange. This key grants permission to place and cancel orders without withdrawal access. You should create a separate API wallet for each connection to avoid transaction conflicts.
+
+### Bind IP <Anchor :ids="['tc.HYPERLIQUID.bind_ip']" />
+
+Please [contact support](mailto:help@fkviking.ru) to clarify the bind IP. The IP address specified in this field should not be provided to the exchange as the server IP address.
+
 ## LMAX
 
 Description is under development
