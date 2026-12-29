@@ -244,3 +244,14 @@ yarn build
 ```bash
 yarn test:ai-docs
 ```
+
+## Образ для поиска Algolia
+
+Сборка использует DocSearch v1.6.0 с адаптацией к Scrapy 2.20. Для статических страниц VuePress браузер не нужен. Проверка обходит опубликованный сайт и проверяет записи на обоих языках без ключей и записи в Algolia.
+
+```sh
+docker build -t docsearch scripts/ci/docsearch
+docker run --rm -i --entrypoint python -e CONFIG="$(cat scribe.config.json)" docsearch - < tests/docsearch.py
+```
+
+Для публикации запустите **Actions → Publish DocSearch scraper → Run workflow** на ветке `master` в `fkviking/bot-doc`. После успешной проверки образ получит тег `ghcr.io/fkviking/docsearch-scraper:v1.6.0`. Скопируйте digest из шага `docker push` в `.github/workflows/scrape.yml` и запустите **scrape** для обновления индекса.
