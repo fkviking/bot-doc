@@ -5,6 +5,9 @@ on:
     types:
       - completed
   workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
 concurrency:
   group: algolia-scrape
   cancel-in-progress: false
@@ -15,19 +18,16 @@ jobs:
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: check out code 🛎
-        uses: actions/checkout@v2
-      - name: scrape the site fkviking.github.io 🧽
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Scrape fkviking.github.io
         env:
           APPLICATION_ID: ${{ secrets.APPLICATION_ID }}
           API_KEY: ${{ secrets.API_KEY }}
-        run: |
-          set -o pipefail
-          docker run \
-          -e APPLICATION_ID -e API_KEY \
-          -e CONFIG="$(cat scribe.config.json)" \
-          algolia/docsearch-scraper:v1.6.0 2>&1 | tee scrape.log
-          if grep -qE 'AlgoliaException|RequestException' scrape.log; then
-            echo "::error::Algolia rejected part of the records, the index is incomplete"
-            exit 1
-          fi
+        run: scripts/ci/scrape.sh ghcr.io/fkviking/docsearch-scraper@sha256:29398b5f835a25fd88f09acbb0d63d9edced1e50a23a6287b7c3da8a3d94fc30
