@@ -144,7 +144,7 @@ For fault tolerance, we recommend using three FIX connections to the cash market
 
 #### Client code <Anchor :ids="['tc.MOEX_FOND.clordid']" />
 
-The client code can be viewed in the terminal linked to the account (press F7 and open the "Money positions" table) or requested from the broker:
+Maximum field length is 14 characters. The client code can be viewed in the terminal linked to the account (press F7 and open the "Money positions" table) or requested from the broker:
 
 ![Alt text](@images/4-2-1-7.png)
 
@@ -280,7 +280,7 @@ For fault tolerance, we recommend using 5 (five) FIX connections to the currency
 
 #### Client code  <Anchor :ids="['tc.MOEX_CURR.clordid']" />
 
-The client code can be viewed in the terminal linked to the account (press F7 and open the "Money positions" table) or requested from the broker.
+Maximum field length is 14 characters. The client code can be viewed in the terminal linked to the account (press F7 and open the "Money positions" table) or requested from the broker.
 When entering, add two slashes '//' at the end. Depending on broker instructions, it might be one slash at the end and one in the middle. If no instructions were given, leave two at the end.
 
 ![Alt text](@images/4-3-1-7.png)
