@@ -17,7 +17,8 @@ The platform implements a user permission system by assigning specific roles to 
 Connecting the platform to test environments of exchanges and brokers is not supported.
 Test environments are primarily intended for developers to debug technical interaction with trading venue APIs. They are not designed for full-scale operation of trading robots by end users, and the lack of real market activity significantly limits their practical value for testing trading strategies. 
 There are also technical limitations associated with using test and production connections simultaneously: in a number of cases, they use identically named files and components, which can disrupt the normal operation of connections.
-To test strategies, you should use a production connection in Virtual mode, which is described in the [Portfolio Setup](getting-started.md#portfolio_add) chapter. Virtual mode allows you to work with real market data without placing orders on the exchange.
+To test strategies, you should use the Virtual portfolio trading mode, which is described in the [Portfolio Setup](getting-started.md#portfolio_add) chapter. Virtual mode allows you to work with real market data without placing orders on the exchange.
+
 
 The following information is written below: the system requirements for client devices, supported trading modes, along with brief descriptions of the robot, the website interface, and the role-based model.
 
