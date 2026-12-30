@@ -1,0 +1,52 @@
+--- a/src/documentation_spider.py
++++ b/src/documentation_spider.py
+@@ -98 +98 @@
+-                 follow=True),
++                 follow=False),
+@@ -124 +124 @@
+-    def start_requests(self):
++    async def start(self):
+@@ -182 +182 @@
+-        return self.parse(response)
++        return self._requests_to_follow(response)
+@@ -195 +195 @@
+-                if rule.link_extractor._link_allowed(response):
++                if rule.link_extractor.matches(response.url):
+@@ -198 +198 @@
+-                if rule.link_extractor._link_allowed(response.request):
++                if rule.link_extractor.matches(response.request.url):
+@@ -202,3 +202,2 @@
+-                if rule.link_extractor._link_allowed(
+-                        response) and rule.link_extractor._link_allowed(
+-                    response.request):
++                if (rule.link_extractor.matches(response.url) and
++                        rule.link_extractor.matches(response.request.url)):
+--- a/src/index.py
++++ b/src/index.py
+@@ -16 +15,0 @@
+-from .custom_dupefilter import CustomDupeFilter
+@@ -19 +17,0 @@
+-from .scrapy_patch import CustomContextFactory
+@@ -51,2 +48,0 @@
+-    DOWNLOADER_CLIENTCONTEXTFACTORY = root_module + 'scrapy_patch.' + CustomContextFactory.__name__
+-    DUPEFILTER_CLASS_PATH = root_module + 'custom_dupefilter.' + CustomDupeFilter.__name__
+@@ -82,5 +78,3 @@
+-        # Need to be > 600 to be after the redirectMiddleware
+-        'DOWNLOADER_CLIENTCONTEXTFACTORY': DOWNLOADER_CLIENTCONTEXTFACTORY,
+-        'DUPEFILTER_USE_ANCHORS': config.use_anchors,
+-        # Use our custom dupefilter in order to be scheme agnostic regarding link provided
+-        'DUPEFILTER_CLASS': DUPEFILTER_CLASS_PATH,
++        'DOWNLOAD_VERIFY_CERTIFICATES': True,
++        'REMOTE_CONTROL_ENABLED': False,
++        'TELNETCONSOLE_ENABLED': False,
+@@ -89,0 +84 @@
++    crawler = process.create_crawler(DocumentationSpider)
+@@ -91 +86 @@
+-        DocumentationSpider,
++        crawler,
+@@ -98 +93,4 @@
+-    process.stop()
++    stats = crawler.stats.get_stats()
++    if (stats.get("finish_reason") != "finished" or stats.get("log_count/ERROR")
++            or stats.get("httperror/response_ignored_count")):
++        raise RuntimeError("Incomplete crawl, keeping the previous Algolia index")

@@ -1,0 +1,28 @@
+name: Publish DocSearch scraper
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/fkviking/docsearch-scraper:v1.6.0
+
+jobs:
+  publish:
+    if: github.repository == 'fkviking/bot-doc' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$IMAGE" scripts/ci/docsearch
+      - name: Check the crawl without writing to Algolia
+        run: docker run --rm -i --entrypoint python -e CONFIG="$(cat scribe.config.json)" "$IMAGE" - < tests/docsearch.py
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: docker push --platform linux/amd64 "$IMAGE"

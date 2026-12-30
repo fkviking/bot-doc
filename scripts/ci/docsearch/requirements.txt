@@ -1,0 +1,4 @@
+algoliasearch==1.13.0
+Scrapy==2.20.0
+selenium==3.141.0
+requests-iap==0.2.0

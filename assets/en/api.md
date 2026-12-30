@@ -2932,6 +2932,8 @@ Payload:
 | >> svd | y | number | epoch_sec | Server build robot version date (-1 means unknown) |
 | >> start | y | boolean |  | Robot should be started |
 | >> resp_users | y | array |  | List of responsible users emails as list of strings |
+| >> mem | y | number |  | Used memory in MB |
+| >> mem_lim | y | number |  | Memory limit in MB |
 | >> md_st | y | array |  |  |
 | >>> [] | y |  |  | Array of dictionaries of data-stream states with stream name as a key and value of type stream_status |
 | >> tr_st | y | array |  |  |
@@ -2977,6 +2979,8 @@ Example:
             "mc": 10850,
             "mdc": 2,
             "trc": 2,
+            "mem": 100,
+            "mem_lim": 2048,
             "tr": 2,
             "r_id": "1",
             "bld": "vikingrobot.vrb_test",
@@ -3088,6 +3092,8 @@ Payload:
 | >> trc | n | number | stream_status | Trade connection status |
 | >> tr | n | number | trading_status | Is robot trading |
 | >> bld | n | string |  | Build name |
+| >> mem | n | number |  | Used memory in MB |
+| >> mem_lim | n | number |  | Memory limit in MB |
 | >> ps | n | number | process_status | Robot process status |
 | >> sv | n | string |  | Server build robot version |
 | >> svd | n | number | epoch_sec | Server build robot version date (-1 means unknown) |
@@ -3618,6 +3624,341 @@ Example:
 }
 ```
 </details>    
+
+### Subscription for RAM consumption by a robot
+
+Subscribe to changes in the robot's current RAM consumption
+
+<details>
+<summary>Request</summary>
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.subscribe | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| data | y | object |  |  |
+| > r_id | y | string |  | Robot ID |
+| > key = mem | y | string |  | Robot field key, one of: `mem` |
+
+Example:
+
+```json
+{
+	"type": "robot_history.subscribe",
+	"data": {
+		"r_id": "1",
+		"key": "mem"
+	},
+	"eid": "qwerty"
+}
+```
+</details>    
+<details>
+
+<summary>Response on success (snapshot)</summary> 
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.subscribe | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| ts | y | number | epoch_nsec | Response time in nano seconds |
+| r = s | y | string | request_result | Request result |
+| data | y | object |  |  |
+| > mt | y | number | epoch_msec | Max time, written in data base (can be null) |
+| > r_id | y | string |  | Robot ID |
+| > key | y | string |  | Robot field key, one of: `mem` |
+| > values | y | object |  | Field values snapshot (can be empty) |
+| >> [] | y | array |  | List of field values |
+| >>> dt | y | number | epoch_msec | Field value time |
+| >>> v | y | number |  | Field value |
+
+Example:
+
+```json
+{
+	"type":"robot_history.subscribe",
+	"data":
+	{
+		"r_id":"1",
+		"key":"mem",
+		"values":
+		[
+			{"dt":1717592977733,"v":1024}
+		],
+		"mt":1717592977733
+	},
+	"r":"s",
+	"eid":"2745",
+	"ts":1717592980360842097
+}
+```
+</details>    
+<details>
+<summary>Updates</summary>
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.subscribe | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| ts | y | number | epoch_nsec | Response time in nano seconds |
+| r = u | y | string | request_result | Request result |
+| data | y | object |  |  |
+| > r_id | y | string |  | Robot ID |
+| > key | y | string |  | Robot field key, one of: `mem` |
+| > values | y | object |  | Field values snapshot |
+| >> [] | y | array |  | List of field values |
+| >>> dt | y | number | epoch_msec | Field value time |
+| >>> v | y | number |  | Field value |
+
+Example:
+
+```json
+{
+	"type":"robot_history.subscribe",
+	"data":
+	{
+		"r_id":"1",
+		"p_id":"b1",
+		"key":"sell",
+		"aggr":"raw",
+		"values":
+		[
+			{"dt":1717592977743,"v":1025}
+		]
+	},
+	"r":"u",
+	"eid":"2745",
+	"ts":1717592980360845097
+}
+```
+</details>    
+<details>
+<summary>Response on error</summary>
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.subscribe | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| ts | y | number | epoch_nsec | Response time in nano seconds |
+| r = e | y | string | request_result | Request result |
+| data | y | object |  |  |
+| > msg | y | string |  | Error message |
+| > code | y | number | err_code | Error code |
+
+Example:
+
+```json
+{
+	"type":"robot_history.subscribe",
+	"data":
+	{
+		"msg":"Permission denied",
+		"code":555
+	},
+	"ts":1657693572940145200,
+	"eid":"qwerty",
+	"r":"e"
+}
+```
+</details>    
+
+### Unsubscribing from robot RAM consumption data
+
+Unsubscribe the robot from RAM consumption
+
+<details>
+<summary>Request</summary>
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.unsubscribe | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| data | y | object |  |  |
+| > sub_eid | y | string | string_36 | Subscription eid |
+
+Example:
+
+```json
+{
+	"type":"robot_history.unsubscribe",
+	"data":
+	{
+		"sub_eid":"qwerty"
+	},
+	"eid":"q"
+}
+```
+</details>    
+<details>
+<summary>Response on success</summary>
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.unsubscribe | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| ts | y | number | epoch_nsec | Response time in nano seconds |
+| r = p | y | string | request_result | Request result |
+
+Example:
+
+```json
+{
+	"type":"robot_history.unsubscribe",
+	"data":{},
+	"r":"p",
+	"eid":"q",
+	"ts":1669810178671387651
+}
+```
+</details>    
+<details>
+<summary>Response on error</summary>
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.unsubscribe | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| ts | y | number | epoch_nsec | Response time in nano seconds |
+| r = e | y | string | request_result | Request result |
+| data | y | object |  |  |
+| > msg | y | string |  | Error message |
+| > code | y | number | err_code | Error code |
+
+Example:
+
+```json
+{
+	"type":"robot_history.unsubscribe",
+	"data":
+	{
+		"msg":"Operation timeout",
+		"code":666
+	},
+	"ts":1657693572940145200,
+	"eid":"q",
+	"r":"e"
+}
+```
+</details>
+
+### Request for the history of changes in the robot's RAM consumption
+
+Retrieve a “small” history entry from before a specified date
+
+<details>
+<summary>Request</summary>
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.get_previous | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| data | y | object |  |  |
+| > r_id | y | string |  | Robot ID |
+| > key | y | string |  | Robot field key, one of: `mem` |
+| > mt | y | number | epoch_msec | Receive rows “older” than this value. This value is recommended to be multiple of aggregation period in milliseconds |
+| > lim | n | number |  | Number of rows to receive in range [1, 1000], default value is 1000 |
+
+Example:
+
+```json
+{
+	"type": "robot_history.get_previous",
+	"data": {
+		"r_id": "1",
+		"key":"mem",
+		"mt": "2000000000000000000",
+		"lim": 100
+	},
+	"eid": "qwerty"
+}
+```
+</details>    
+<details>
+<summary>Response on success</summary>
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.get_previous | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| ts | y | number | epoch_nsec | Response time in nano seconds |
+| r = p | y | string | request_result | Request result |
+| data | y | object |  |  |
+| > r_id | y | string |  | Robot ID |
+| > key | y | string |  | Robot field key, one of: `mem` |
+| > values | y | object |  | Field values snapshot |
+| >> [] | y | array |  | List of field values |
+| >>> dt | y | number | epoch_msec | Field value time |
+| >>> v | y | number |  | Field value |
+
+Example:
+
+```json
+{
+    "type": "robot_history.get_previous",
+    "data": {
+	    "r_id":"1",
+	    "key":"mem",
+        "values":
+		[
+			{"dt":1717592977733,"v":1024},
+			{"dt":1717592977933,"v":1025}
+		],
+    },
+    "r": "p",
+    "eid": "q0",
+    "ts": 1676366845413318695
+}
+```
+</details>    
+<details>
+<summary>Response on error</summary>
+
+Payload:
+
+| Key[=value] | Required | JSON type | Internal type | Description |
+| --- | --- | --- | --- | --- |
+| type = robot_history.get_previous | y | string |  | Operation type |
+| eid | y | string | string_36 | External user id that will be received in response |
+| ts | y | number | epoch_nsec | Response time in nano seconds |
+| r = e | y | string | request_result | Request result |
+| data | y | object |  |  |
+| > msg | y | string |  | Error message |
+| > code | y | number | err_code | Error code |
+
+Example:
+
+```json
+{
+	"type":"robot_history.get_previous",
+	"data":
+	{
+		"msg":"Permission denied",
+		"code":555
+	},
+	"ts":1657693572940145200,
+	"eid":"qwerty",
+	"r":"e"
+}
+```
+</details>
 
 
 ## Financial Result
